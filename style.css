@@ -1,0 +1,229 @@
+/* ==========================================================================
+   CONFIGURAÇÃO DE VARIÁVEIS E ARREDONDAMENTO
+   ========================================================================== */
+:root {
+    --radius-default: 14px;
+    --radius-inner: 8px;
+    --radius-pill: 24px;
+    --transition-ios: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* PALETA 1: TEMA CLARO PREMIUM (Estilo iPhone Clean) */
+[data-theme="claro"] {
+    --bg-page: #f2f2f7;
+    --bg-card: rgba(255, 255, 255, 0.8);
+    --bg-modal: rgba(249, 249, 249, 0.94);
+    --border-color: rgba(0, 0, 0, 0.08);
+    --text-primary: #1c1c1e;
+    --text-secondary: #8e8e93;
+    --accent-color: #007aff;
+    --accent-bg-light: rgba(0, 122, 255, 0.1);
+    --danger-color: #ff3b30;
+    --success-color: #34c759;
+    --blur-intensity: 20px;
+    --shadow-ios: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+/* PALETA 2: TEMA ESCURO (Dark Mode Nativo Apple) */
+[data-theme="escuro"] {
+    --bg-page: #1c1c1e;
+    --bg-card: rgba(28, 28, 30, 0.85);
+    --bg-modal: rgba(30, 30, 30, 0.93);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-secondary: #aeaeb2;
+    --accent-color: #0a84ff;
+    --accent-bg-light: rgba(10, 132, 255, 0.2);
+    --danger-color: #ff453a;
+    --success-color: #30d158;
+    --blur-intensity: 25px;
+    --shadow-ios: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* PALETA 3: TEMA ACESSIBILIDADE (Contraste para daltônicos) */
+[data-theme="daltonico"] {
+    --bg-page: #000000;
+    --bg-card: #121212;
+    --bg-modal: #1a1a1a;
+    --border-color: #ffffff;
+    --text-primary: #ffffff;
+    --text-secondary: #f0f0f0;
+    --accent-color: #f5b041; /* Amarelo seguro de alta visibilidade */
+    --accent-bg-light: rgba(255, 255, 255, 0.2);
+    --danger-color: #f4d03f;
+    --success-color: #5dade2;
+    --blur-intensity: 0px;
+    --shadow-ios: none;
+    border: 1px solid #fff;
+}
+
+/* ==========================================================================
+   REQUISITO MANDATÓRIO: MOBILE FIRST BASE LAYOUT
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 16px;
+    transition: background-color var(--transition-ios), color var(--transition-ios);
+}
+
+
+
+/* BLOCKS DE INTERFACE (GLASSMORPHISM EFFECT) */
+.app-header, .card-ios {
+    background: var(--bg-card);
+    backdrop-filter: blur(var(--blur-intensity));
+    -webkit-backdrop-filter: blur(var(--blur-intensity));
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-default);
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-ios);
+}
+
+.empty-state-content {
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: space-between;
+    
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-area { display: flex; align-items: center; gap: 8px; }
+.logo-area h1 { font-size: 15pt; font-weight: 700; letter-spacing: -0.5px; }
+
+/* ANIMAÇÃO COM SVG (MANDATÓRIO) */
+.logo-svg { overflow: visible; }
+.svg-bg { fill: var(--accent-bg-light); }
+.svg-line {
+    fill: none; stroke: var(--accent-color);
+    stroke-width: 6; stroke-linecap: round;
+    stroke-dasharray: 100; stroke-dashoffset: 100;
+    animation: drawCheck 2.5s ease-in-out infinite alternate;
+}
+.svg-pulse {
+    fill: none; stroke: var(--accent-color); stroke-width: 2;
+    opacity: 0; transform-origin: center;
+    animation: pulseRing 2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+@keyframes drawCheck { to { stroke-dashoffset: 0; } }
+@keyframes pulseRing { 0% { transform: scale(0.8); opacity: 0.5; } 100% { transform: scale(1.3); opacity: 0; } }
+
+/* IOS SELECT */
+.ios-select {
+    background: var(--border-color);
+    color: var(--text-primary);
+    border: none; font-size: 9pt; font-weight: 600;
+    padding: 6px 10px; border-radius: var(--radius-inner);
+    outline: none; cursor: pointer;
+}
+
+/* PROGRESSIVE DISCLOSURE CONTROL */
+.disclosure-section { display: none; }
+.disclosure-section.active {
+    display: block;
+    animation: slideUpFade 0.35s cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+
+@keyframes slideUpFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* BOTÕES ESTILO IOS */
+.btn-ios {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 14px 20px; font-size: 11pt; font-weight: 600;
+    border-radius: var(--radius-default); border: none; cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s; width: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+.btn-ios:active { transform: scale(0.97); opacity: 0.9; }
+.btn-primary { background-color: var(--accent-color); color: #fff; }
+.btn-secondary { background-color: var(--border-color); color: var(--text-primary); }
+.btn-add { background-color: var(--accent-color); color: #fff; width: auto; padding: 0 16px; border-radius: var(--radius-inner); }
+.btn-text-ios { background: none; border: none; color: var(--accent-color); font-weight: 600; cursor: pointer; }
+
+/* TABELA DE RESULTADOS */
+.section-title-group { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.badge-ios { background: var(--accent-bg-light); color: var(--accent-color); padding: 4px 8px; border-radius: var(--radius-pill); font-size: 8.5pt; font-weight: 600; }
+.table-responsive { overflow-x: auto; border-radius: var(--radius-inner); border: 1px solid var(--border-color); }
+.ios-table { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
+.ios-table th { background: var(--border-color); padding: 10px; color: var(--text-secondary); font-weight: 600; font-size: 9pt; }
+.ios-table td { padding: 12px 10px; border-bottom: 1px solid var(--border-color); }
+.text-right { text-align: right; }
+.action-footer { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+
+/* ==========================================================================
+   TOP LAYER MODAL (NATIVE DIALOG COMPACT INTERFACE)
+   ========================================================================== */
+.ios-modal { border: none; background: transparent; max-width: 460px; width: calc(100% - 24px); margin: auto; outline: none; }
+.ios-modal::backdrop { background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.modal-wrapper { background: var(--bg-modal); color: var(--text-primary); backdrop-filter: blur(var(--blur-intensity)); -webkit-backdrop-filter: blur(var(--blur-intensity)); border-radius: var(--radius-default); border: 1px solid var(--border-color); display: flex; flex-direction: column; max-height: 82vh; }
+.modal-header { padding: 14px 16px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+.modal-header h2 { font-size: 13pt; font-weight: 700; }
+.btn-close-modal { background: var(--border-color); border: none; width: 26px; height: 26px; border-radius: 50%; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12pt; }
+.modal-body { padding: 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.modal-footer { padding: 12px 16px; border-top: 1px solid var(--border-color); background: var(--bg-card); }
+
+/* CONTROLES DE FORMULÁRIO */
+.form-group-ios { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.form-group-ios label { font-size: 9.5pt; font-weight: 600; color: var(--text-secondary); }
+.ios-input { background: var(--border-color); border: 1px solid transparent; color: var(--text-primary); padding: 10px 12px; font-size: 10.5pt; border-radius: var(--radius-inner); outline: none; width: 100%; transition: border-color 0.2s; }
+.ios-input:focus { border-color: var(--accent-color); }
+
+/* IOS SWITCH (CHECKBOX ESTILO AJUSTES IPHONE) */
+.checkbox-ios-container { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; background: var(--border-color); padding: 10px; border-radius: var(--radius-inner); }
+.ios-switch { position: relative; display: inline-block; width: 46px; height: 28px; flex-shrink: 0; }
+.ios-switch input { opacity: 0; width: 0; height: 0; }
+.slider-ios { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(120, 120, 128, 0.25); transition: .3s; border-radius: 30px; }
+.slider-ios:before { position: absolute; content: ""; height: 24px; width: 24px; left: 2px; bottom: 2px; background-color: white; transition: .3s; border-radius: 50%; box-shadow: 0 2px 5px rgba(0,0,0,0.15); }
+input:checked + .slider-ios { background-color: var(--success-color); }
+input:checked + .slider-ios:before { transform: translateX(18px); }
+.label-switch-text { font-size: 10pt; font-weight: 500; }
+
+/* GRID LAYOUT EXIGIDO */
+.grid-valores-inputs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+.sub-card-ios { background: rgba(0,0,0,0.015); border: 1px solid var(--border-color); border-radius: var(--radius-inner); padding: 12px; }
+.margin-top-md { margin-top: 12px; }
+.flex-input-group { display: flex; gap: 6px; margin-top: 6px; }
+.flex-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.ios-list-scroll { list-style: none; max-height: 120px; overflow-y: auto; }
+.ios-list-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border-color); font-size: 10pt; }
+.btn-delete-item { background: none; border: none; color: var(--danger-color); font-weight: 600; cursor: pointer; font-size: 9pt; }
+
+/* MATRIZ DE VÍNCULO */
+.container-vinculo-horarios { max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.bloco-horario-associacao { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-inner); padding: 10px; }
+.bloco-horario-associacao h4 { font-size: 10pt; color: var(--accent-color); margin-bottom: 6px; border-bottom: 1px solid var(--border-color); padding-bottom: 2px; }
+.grid-check-jogadores { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.checkbox-label-ios { display: flex; align-items: center; gap: 4px; font-size: 9.5pt; cursor: pointer; }
+
+/* TELA WHATSAPP OUTPUT */
+.text-area-output-container { background: var(--border-color); border-radius: var(--radius-inner); padding: 12px; margin-bottom: 12px; }
+.ios-textarea-output { white-space: pre-wrap; font-family: monospace; font-size: 10pt; line-height: 1.4; max-height: 180px; overflow-y: auto; }
+.btn-copy-whatsapp { background-color: #25d366; color: white; }
+.toast-ios { display: none; background: rgba(0,0,0,0.85); color: #fff; padding: 8px 12px; border-radius: var(--radius-pill); font-size: 9.5pt; text-align: center; margin-top: 6px; }
+.app-footer { text-align: center; font-size: 8.5pt; color: var(--text-secondary); margin-top: 16px; }
+
+
+
+/* MEDIA QUERIES PARA ADAPTAR EM TELAS GRANDES */
+@media (min-width: 768px) {
+    body { padding: 40px; max-width: 600px; margin: 0 auto; }
+    .action-footer { flex-direction: row; }
+    .action-footer .btn-ios { flex: 1; }
+}

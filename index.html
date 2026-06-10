@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="claro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Racha Quadra - Divisor Inteligente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <svg class="logo-svg" viewBox="0 0 100 100" width="38" height="38">
+                    <circle class="svg-bg" cx="50" cy="50" r="40" />
+                    <path class="svg-line" d="M30 50 L45 65 L70 35" />
+                    <circle class="svg-pulse" cx="50" cy="50" r="40" />
+                </svg>
+                <h1>RachaQuadra</h1>
+            </div>
+            
+            <div class="theme-selector-container">
+                <select id="themeSelector" class="ios-select" aria-label="Mudar Tema">
+                    <option value="claro">☀️ Claro</option>
+                    <option value="escuro">🌙 Escuro</option>
+                    <option value="daltonico">👁️ Daltonismo</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main">
+        
+        <section id="stateEmpty" class="card-ios disclosure-section active">
+            <div class="empty-state-content">
+                
+                <h2>Divisão Descomplicada</h2>
+                <p>Insira os horários e quem jogou para gerar o resumo formatado para o WhatsApp instantaneamente.</p>
+                <button type="button" class="btn-ios btn-primary" onclick="app.abrirModalHorarios()">
+                    Iniciar Nova Divisão
+                </button>
+            </div>
+        </section>
+
+        <section id="stateResults" class="card-ios disclosure-section">
+            <div class="section-title-group">
+                <h2>📊 Resumo da Divisão</h2>
+                <span class="badge-ios" id="badgeResumo">0 horários</span>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="ios-table" id="tabelaResultados">
+                    <thead>
+                        <tr>
+                            <th>Jogador</th>
+                            <th>Horários</th>
+                            <th class="text-right">Valor Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+
+            <div class="action-footer">
+                <button type="button" class="btn-ios btn-secondary" onclick="app.abrirModalHorarios()">
+                    🔄 Refazer Etapas
+                </button>
+                <button type="button" class="btn-ios btn-primary" onclick="app.abrirModalPix()">
+                    Avançar para o PIX ➔
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="app-footer">
+        <p>Powered by <strong>OLS Sistemas</strong></p>
+    </footer>
+
+    <dialog id="modalHorarios" class="ios-modal">
+        <div class="modal-wrapper">
+            <header class="modal-header">
+                <h2>⏱️ Configurar Horários</h2>
+                <button class="btn-close-modal" onclick="app.fecharModal('modalHorarios')">×</button>
+            </header>
+            
+            <form id="formHorarios" class="modal-body" onsubmit="app.salvarHorarios(event)">
+                <div class="form-group-ios">
+                    <label for="qtdHorarios">Quantos horários foram jogados?</label>
+                    <input type="number" id="qtdHorarios" class="ios-input" min="1" max="24" required placeholder="Ex: 3" inputmode="numeric" pattern="[0-9]*">
+                </div>
+
+                <div class="checkbox-ios-container">
+                    <label class="ios-switch">
+                        <input type="checkbox" id="chkTodosMesmoValor" checked onchange="app.toggleModoValores()">
+                        <span class="slider-ios"></span>
+                    </label>
+                    <span class="label-switch-text">Todos os horários têm o mesmo valor</span>
+                </div>
+
+                <div id="containerValoresHorarios" class="grid-horarios">
+                    <div id="grupoValorUnico" class="form-group-ios">
+                        <label for="valorFixoTodos">Valor de cada horário (R$)</label>
+                        <input type="number" id="valorFixoTodos" class="ios-input" min="0" step="0.01" placeholder="Ex: 120.00">
+                    </div>
+                    <div id="listaValoresIndividuais" class="grid-valores-inputs"></div>
+                </div>
+
+                <footer class="modal-footer">
+                    <button type="submit" class="btn-ios btn-primary w-100">Avançar para Jogadores ➔</button>
+                </footer>
+            </form>
+        </div>
+    </dialog>
+
+    <dialog id="modalJogadores" class="ios-modal">
+        <div class="modal-wrapper">
+            <header class="modal-header">
+                <h2>👥 Quem Jogou?</h2>
+                <button class="btn-close-modal" onclick="app.fecharModal('modalJogadores')">×</button>
+            </header>
+            
+            <div class="modal-body">
+                <div class="sub-card-ios">
+                    <h3>Cadastrar Novo Jogador</h3>
+                    <div class="flex-input-group">
+                        <input type="text" id="novoJogadorNome" class="ios-input" placeholder="Nome do jogador..." maxlength="20">
+                        <button type="button" class="btn-ios btn-add" onclick="app.adicionarJogadorBase()">+ Add</button>
+                    </div>
+                    <ul id="listaJogadoresBase" class="ios-list-scroll"></ul>
+                </div>
+
+                <div class="sub-card-ios margin-top-md">
+                    <div class="flex-header-row">
+                        <h3>Presença por Horário</h3>
+                        <button type="button" class="btn-text-ios" onclick="app.marcarTodosTodosHorarios()">Marcar todos em tudo</button>
+                    </div>
+                    <div id="containerAssociacaoHorarios" class="container-vinculo-horarios"></div>
+                </div>
+
+                <footer class="modal-footer">
+                    <button type="button" class="btn-ios btn-secondary" onclick="app.voltarParaHorarios()">⬅ Voltar</button>
+                    <button type="button" class="btn-ios btn-primary" onclick="app.processarDivisaoFinal()">Confirmar Dados ✓</button>
+                </footer>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="modalPix" class="ios-modal">
+        <div class="modal-wrapper">
+            <header class="modal-header">
+                <h2>🔑 Dados do Recebedor</h2>
+                <button class="btn-close-modal" onclick="app.fecharModal('modalPix')">×</button>
+            </header>
+            
+            <form id="formPix" class="modal-body" onsubmit="app.salvarPixEGerarTexto(event)">
+                <div class="form-group-ios">
+                    <label for="nomeRecebedor">Nome do Dono do PIX</label>
+                    <input type="text" id="nomeRecebedor" class="ios-input" required placeholder="Ex: João Silva">
+                </div>
+                <div class="form-group-ios">
+                    <label for="chavePix">Chave PIX</label>
+                    <input type="text" id="chavePix" class="ios-input" required placeholder="Celular, CPF ou Chave Aleatória">
+                </div>
+                <footer class="modal-footer">
+                    <button type="submit" class="btn-ios btn-primary w-100">Gerar Texto WhatsApp ➔</button>
+                </footer>
+            </form>
+        </div>
+    </dialog>
+
+    <dialog id="modalTextoFinal" class="ios-modal">
+        <div class="modal-wrapper">
+            <header class="modal-header">
+                <h2>📱 Pronto para Enviar!</h2>
+                <button class="btn-close-modal" onclick="app.fecharModal('modalTextoFinal')">×</button>
+            </header>
+            
+            <div class="modal-body">
+                <div class="text-area-output-container">
+                    <pre id="outputTextoWhatsapp" class="ios-textarea-output"></pre>
+                </div>
+                <div id="toastFeedback" class="toast-ios">Copiado com sucesso! 🚀</div>
+                <footer class="modal-footer">
+                    <button type="button" class="btn-ios btn-copy-whatsapp w-100" onclick="app.copiarTextoWhatsapp()">
+                        📋 Copiar Texto Formatado
+                    </button>
+                </footer>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="app.js"></script>
+</body>
+</html>
